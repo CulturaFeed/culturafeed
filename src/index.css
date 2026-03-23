@@ -1,0 +1,56 @@
+/* ─── RESET & BASE ─── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "DM Sans", -apple-system, sans-serif;
+  background-color: #0D0D0D;
+  color: #E8E4DD;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Empêcher le overscroll sur mobile */
+  overscroll-behavior: none;
+}
+
+/* ─── SCROLLBAR DISCRÈTE ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(200, 160, 90, 0.3); border-radius: 2px; }
+
+/* ─── SAFE AREA (iPhone notch) ─── */
+#root {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  min-height: 100dvh;
+}
+
+/* ─── SÉLECTION ─── */
+::selection {
+  background: rgba(200, 160, 90, 0.3);
+  color: #E8E4DD;
+}
+
+/* ─── ANIMATIONS GLOBALES ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.8; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
